@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasbor - Unlock Menu</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a1a2e, #16213e);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .bg-ornament {
+    position: fixed;
+    font-size: 60px;
+    opacity: 0.08;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+    z-index: 0;
+  }
+  .bg-ornament:nth-child(1) { top: 8%; left: 6%; animation-delay: 0s; }
+  .bg-ornament:nth-child(2) { top: 20%; right: 8%; animation-delay: 1.5s; font-size: 80px; }
+  .bg-ornament:nth-child(3) { bottom: 15%; left: 12%; animation-delay: 2.5s; font-size: 70px; }
+  .bg-ornament:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 3.5s; font-size: 55px; }
+  .bg-ornament:nth-child(5) { top: 45%; left: 2%; animation-delay: 4.5s; font-size: 65px; }
+  .bg-ornament:nth-child(6) { top: 55%; right: 3%; animation-delay: 5.5s; font-size: 75px; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(10deg); }
+  }
+
+  /* ===== LOGIN ===== */
+  #loginPage {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 24px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,224,184,0.15);
+    color: #fff;
+  }
+  #loginPage h2 { text-align: center; margin-bottom: 8px; font-size: 26px; }
+  .login-sub { text-align: center; font-size: 13px; opacity: 0.7; margin-bottom: 25px; }
+  #loginPage input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+  }
+  #loginPage input::placeholder { color: rgba(255,255,255,0.55); }
+  #loginPage input:focus { border-color: #00e0b8; box-shadow: 0 0 15px rgba(0,224,184,0.3); }
+  #loginPage button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00e0b8, #0077ff);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0,224,184,0.35);
+  }
+  #loginPage button:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,224,184,0.5); }
+
+  /* ===== DASBOR ===== */
+  #dashboard {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    color: #fff;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .userinfo { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, #00e0b8, #0077ff);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px; color: #04211c;
+    box-shadow: 0 0 15px rgba(0,224,184,0.5);
+  }
+  .userinfo span { font-size: 14px; opacity: 0.95; font-weight: 600; }
+  .online-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(0,224,184,0.15);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid rgba(0,224,184,0.5);
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #00e0b8;
+    box-shadow: 0 0 10px #00e0b8;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  .promo-banner {
+    background: linear-gradient(90deg, #ff4d6d, #ff8a00, #ff4d6d);
+    background-size: 200% auto;
+    animation: shimmer 2.5s linear infinite;
+    border-radius: 14px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(255,77,109,0.4);
+    letter-spacing: 0.5px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .big-menu {
+    background: linear-gradient(135deg, rgba(0,224,184,0.25), rgba(0,119,255,0.25), rgba(138,43,226,0.2));
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 22px;
+    padding: 40px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(0,224,184,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .big-menu::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,224,184,0.15) 0%, transparent 70%);
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .big-menu:hover { transform: scale(1.03); border-color: #00e0b8; box-shadow: 0 20px 50px rgba(0,224,184,0.3); }
+  .big-menu .icon { font-size: 46px; margin-bottom: 12px; position: relative; z-index: 1; animation: bounce 2s infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .big-menu h3 { font-size: 22px; margin-bottom: 8px; position: relative; z-index: 1; }
+  .big-menu p { font-size: 13px; opacity: 0.8; position: relative; z-index: 1; }
+
+  .big-menu.sosmed {
+    background: linear-gradient(135deg, rgba(255,77,109,0.25), rgba(255,138,0,0.25), rgba(138,43,226,0.25));
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(255,77,109,0.08);
+  }
+  .big-menu.sosmed::before {
+    background: radial-gradient(circle, rgba(255,77,109,0.18) 0%, transparent 70%);
+  }
+  .big-menu.sosmed:hover { border-color: #ff4d6d; box-shadow: 0 20px 50px rgba(255,77,109,0.35); }
+
+  .features {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .feature-item {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+  .feature-item .fi-icon { font-size: 18px; display: block; margin-bottom: 4px; }
+
+  .support-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .support-btn:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+  /* ===== HALAMAN NOMOR HP ===== */
+  #hpPage {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 24px;
+    padding: 28px 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,224,184,0.12);
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 18px;
+    transition: 0.3s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.2); }
+  #hpPage h2 { text-align: center; font-size: 24px; margin-bottom: 6px; }
+  .hp-sub { text-align: center; font-size: 13px; opacity: 0.7; margin-bottom: 20px; }
+
+  .negara-select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .negara-select option { background: #1a1a2e; color: #fff; }
+
+  .nomor-input-wrap {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kode-negara {
+    width: 80px;
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,224,184,0.15);
+    color: #00e0b8;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .nomor-input {
+    flex: 1;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+  }
+  .nomor-input::placeholder { color: rgba(255,255,255,0.55); }
+  .nomor-input:focus { border-color: #00e0b8; box-shadow: 0 0 15px rgba(0,224,184,0.3); }
+
+  .acak-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 18px;
+  }
+  .acak-btn:hover { background: rgba(255,255,255,0.15); border-color: #00e0b8; }
+
+  .cari-lokasi-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #00e0b8, #0077ff);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(0,224,184,0.4);
+    margin-bottom: 18px;
+  }
+  .cari-lokasi-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(0,224,184,0.6); }
+  .cari-lokasi-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .koordinat-box {
+    display: none;
+    background: linear-gradient(135deg, rgba(0,224,184,0.15), rgba(0,119,255,0.15));
+    border: 1px solid rgba(0,224,184,0.4);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .koordinat-box .koord-label { font-size: 12px; opacity: 0.8; margin-bottom: 6px; }
+  .koordinat-box .koord-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #00e0b8;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(0,224,184,0.5);
+  }
+  .koordinat-box .koord-alamat {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  .maps-link {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #4285F4, #34A853);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(66,133,244,0.4);
+  }
+  .maps-link:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(66,133,244,0.6); }
+
+  /* ===== HALAMAN SOSMED ===== */
+  #sosmedPage {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 24px;
+    padding: 28px 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,77,109,0.15);
+  }
+  #sosmedPage h2 { text-align: center; font-size: 24px; margin-bottom: 6px; }
+  .sosmed-sub { text-align: center; font-size: 13px; opacity: 0.7; margin-bottom: 20px; }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .app-item {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 14px;
+    padding: 12px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .app-item:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+  .app-item.active {
+    border-color: #ff4d6d;
+    background: rgba(255,77,109,0.2);
+    box-shadow: 0 0 20px rgba(255,77,109,0.4);
+  }
+  .app-item .app-icon { font-size: 26px; display: block; margin-bottom: 4px; }
+  .app-item .app-name { font-size: 10px; opacity: 0.9; font-weight: 600; }
+
+  .paket-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .paket-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .paket-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .paket-grid::-webkit-scrollbar { width: 5px; }
+  .paket-grid::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
+
+  .paket-item {
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .paket-item:hover { border-color: #00e0b8; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,224,184,0.25); }
+  .paket-item.selected {
+    border-color: #00e0b8;
+    background: linear-gradient(135deg, rgba(0,224,184,0.25), rgba(0,119,255,0.2));
+    box-shadow: 0 0 20px rgba(0,224,184,0.45);
+  }
+  .paket-item .jml { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .paket-item .ket { font-size: 9px; opacity: 0.7; margin-bottom: 4px; }
+  .paket-item .hrg { font-size: 12px; font-weight: 800; color: #00e0b8; }
+
+  .sosmed-buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(37,211,102,0.35);
+  }
+  .sosmed-buy:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(37,211,102,0.55); }
+  .sosmed-buy svg { width: 24px; height: 24px; }
+
+  .selected-info {
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 12px;
+    min-height: 18px;
+  }
+  .selected-info b { color: #00e0b8; }
+</style>
+</head>
+<body>
+
+<!-- Ornamen background -->
+<div class="bg-ornament">📱</div>
+<div class="bg-ornament">🔓</div>
+<div class="bg-ornament">💎</div>
+<div class="bg-ornament">⚡</div>
+<div class="bg-ornament">🎯</div>
+<div class="bg-ornament">🔥</div>
+
+<!-- ===== HALAMAN LOGIN ===== -->
+<div id="loginPage">
+  <h2>🔐 Login Dulu</h2>
+  <p class="login-sub">Masuk untuk akses dasbor</p>
+  <input type="text" id="namaInput" placeholder="👤 Masukkan Nama" required>
+  <input type="email" id="emailInput" placeholder="📧 Masukkan E-mail" required>
+  <button onclick="doLogin()">🚀 Masuk Dasbor</button>
+</div>
+
+<!-- ===== HALAMAN DASBOR ===== -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="userinfo">
+      <div class="avatar" id="avatarHuruf">?</div>
+      <span id="namaUser">User</span>
+    </div>
+    <div class="online-badge">
+      <span class="dot"></span> Online
+    </div>
+  </div>
+
+  <div class="promo-banner">🔥 PROMO HARI INI — HARGA CUMA Rp 5.000! 🔥</div>
+
+  <!-- MENU 1: Masukkan Nomor HP -->
+  <div class="big-menu" onclick="openHP()">
+    <div class="icon">📱</div>
+    <h3>Masukkan Nomor HP</h3>
+    <p>Klik untuk cari lokasi</p>
+  </div>
+
+  <!-- MENU 2: Suntik All Sosmed -->
+  <div class="big-menu sosmed" onclick="openSosmed()">
+    <div class="icon">🚀</div>
+    <h3>Suntik All Sosmed</h3>
+    <p>Boost semua akun sosial media</p>
+  </div>
+
+  <div class="features">
+    <div class="feature-item"><span class="fi-icon">⚡</span>Cepat</div>
+    <div class="feature-item"><span class="fi-icon">🔒</span>Aman</div>
+    <div class="feature-item"><span class="fi-icon">💎</span>Premium</div>
+  </div>
+
+  <button class="support-btn">💬 Suport Admin</button>
+</div>
+
+<!-- ===== HALAMAN NOMOR HP ===== -->
+<div id="hpPage">
+  <button class="back-btn" onclick="backToDash()">← Kembali</button>
+  <h2>📱 Cari Lokasi Nomor HP</h2>
+  <p class="hp-sub">Pilih negara, isi nomor acak, lalu cari lokasi</p>
+
+  <select class="negara-select" id="negaraSelect" onchange="updateKodeNegara()">
+    <option value="+62" data-negara="Indonesia">🇮🇩 Indonesia (+62)</option>
+    <option value="+60" data-negara="Malaysia">🇲🇾 Malaysia (+60)</option>
+    <option value="+65" data-negara="Singapura">🇸🇬 Singapura (+65)</option>
+    <option value="+63" data-negara="Filipina">🇵🇭 Filipina (+63)</option>
+    <option value="+66" data-negara="Thailand">🇹🇭 Thailand (+66)</option>
+    <option value="+84" data-negara="Vietnam">🇻🇳 Vietnam (+84)</option>
+    <option value="+91" data-negara="India">🇮🇳 India (+91)</option>
+    <option value="+1" data-negara="Amerika">🇺🇸 Amerika (+1)</option>
+    <option value="+44" data-negara="Inggris">🇬🇧 Inggris (+44)</option>
+    <option value="+81" data-negara="Jepang">🇯🇵 Jepang (+81)</option>
+  </select>
+
+  <div class="nomor-input-wrap">
+    <div class="kode-negara" id="kodeNegara">+62</div>
+    <input type="tel" class="nomor-input" id="nomorInput" placeholder="Masukkan angka acak" maxlength="15">
+  </div>
+
+  <button class="acak-btn" onclick="acakNomor()">🎲 Acak Nomor Otomatis</button>
+
+  <button class="cari-lokasi-btn" id="cariLokasiBtn" onclick="cariLokasi()">📍 Cari Lokasi</button>
+
+  <div class="koordinat-box" id="koordinatBox">
+    <div class="koord-label">📍 Koordinat Lokasi</div>
+    <div class="koord-value" id="koordValue">-</div>
+    <div class="koord-alamat" id="koordAlamat">-</div>
+  </div>
+
+  <a class="maps-link" id="mapsLink" href="#" target="_blank">
+    🗺️ Buka di Google Maps
+  </a>
+</div>
+
+<!-- ===== HALAMAN SOSMED ===== -->
+<div id="sosmedPage">
+  <button class="back-btn" onclick="backToDash()">← Kembali</button>
+  <h2>🚀 Suntik All Sosmed</h2>
+  <p class="sosmed-sub">Pilih aplikasi lalu pilih paketnya</p>
+
+  <div class="app-grid" id="appGrid">
+    <div class="app-item active" data-app="tiktok" onclick="pilihApp(this)">
+      <span class="app-icon">🎵</span>
+      <span class="app-name">TikTok</span>
+    </div>
+    <div class="app-item" data-app="youtube" onclick="pilihApp(this)">
+      <span class="app-icon">▶️</span>
+      <span class="app-name">YouTube</span>
+    </div>
+    <div class="app-item" data-app="instagram" onclick="pilihApp(this)">
+      <span class="app-icon">📸</span>
+      <span class="app-name">Instagram</span>
+    </div>
+    <div class="app-item" data-app="wasaluran" onclick="pilihApp(this)">
+      <span class="app-icon">💬</span>
+      <span class="app-name">Saluran WA</span>
+    </div>
+  </div>
+
+  <div class="paket-title">📦 Pilih Paket</div>
+  <div class="paket-grid" id="paketGrid"></div>
+
+  <div class="selected-info" id="selectedInfo">Pilih paket dulu ya 👆</div>
+
+  <a class="sosmed-buy" id="sosmedWaLink" href="#" target="_blank">
+    <svg viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.2-1.9c2 1.1 4.3 1.7 6.8 1.7 7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.2 0-4.3-.6-6.1-1.7l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1.2-1.9-1.9-4.1-1.9-6.4C4.2 9.5 9.5 4.2 16 4.2S27.8 9.5 27.8 16 22.5 27.5 16 27.5zm6.4-8.6c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.1-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1 3.4 1.4 3.8 1.1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.6-.4z"/>
+    </svg>
+    Buy via WhatsApp
+  </a>
+</div>
+
+<script>
+  let currentUser = "";
+  const WA_NUMBER = "62895428892777";
+
+  // ===== LOGIN =====
+  function doLogin() {
+    const nama = document.getElementById("namaInput").value.trim();
+    const email = document.getElementById("emailInput").value.trim();
+
+    if (!nama || !email) {
+      alert("Isi Nama dan E-mail dulu ya!");
+      return;
+    }
+    if (!email.includes("@")) {
+      alert("Format e-mail tidak valid!");
+      return;
+    }
+
+    currentUser = nama;
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("avatarHuruf").textContent = nama.charAt(0).toUpperCase();
+    document.getElementById("namaUser").textContent = nama;
+  }
+
+  function backToDash() {
+    document.getElementById("hpPage").style.display = "none";
+    document.getElementById("sosmedPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+  }
+
+  // ===== HALAMAN NOMOR HP =====
+  function openHP() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("hpPage").style.display = "block";
+  }
+
+  function updateKodeNegara() {
+    const kode = document.getElementById("negaraSelect").value;
+    document.getElementById("kodeNegara").textContent = kode;
+  }
+
+  function acakNomor() {
+    const kode = document.getElementById("negaraSelect").value;
+    let panjang;
+    if (kode === "+62") panjang = 11;
+    else if (kode === "+1") panjang = 10;
+    else panjang = 9;
+
+    let nomor = "";
+    for (let i = 0; i < panjang; i++) {
+      nomor += Math.floor(Math.random() * 10);
+    }
+    document.getElementById("nomorInput").value = nomor;
+  }
+
+  function cariLokasi() {
+    const nomor = document.getElementById("nomorInput").value.trim();
+    if (!nomor) {
+      alert("Isi nomor HP dulu ya! Atau klik tombol 🎲 Acak Nomor Otomatis.");
+      return;
+    }
+    if (!/^\d+$/.test(nomor)) {
+      alert("Nomor HP harus berupa angka saja!");
+      return;
+    }
+
+    // Koordinat acak di Indonesia (latitude -11 s/d 6, longitude 95 s/d 141)
+    const lat = (Math.random() * (6 - (-11)) + (-11)).toFixed(6);
+    const lng = (Math.random() * (141 - 95) + 95).toFixed(6);
+
+    document.getElementById("koordValue").textContent = `${lat}, ${lng}`;
+    document.getElementById("koordAlamat").textContent = `Nomor: ${document.getElementById("kodeNegara").textContent}${nomor}`;
+    document.getElementById("koordinatBox").style.display = "block";
+
+    const mapsLink = document.getElementById("mapsLink");
+    mapsLink.href = `https://www.google.com/maps?q=${lat},${lng}`;
+    mapsLink.style.display = "flex";
+  }
+
+  // ===== HALAMAN SOSMED =====
+  const paketData = {
+    tiktok: [
+      { jml: "100", ket: "Followers", hrg: "Rp 20.000" },
+      { jml: "500", ket: "Followers", hrg: "Rp 50.000" },
+      { jml: "1.000", ket: "Followers", hrg: "Rp 90.000" },
+      { jml: "2.000", ket: "Followers", hrg: "Rp 170.000" },
+      { jml: "5.000", ket: "Followers", hrg: "Rp 400.000" },
+      { jml: "10.000", ket: "Followers", hrg: "Rp 750.000" }
+    ],
+    youtube: [
+      { jml: "100", ket: "Subscriber", hrg: "Rp 25.000" },
+      { jml: "500", ket: "Subscriber", hrg: "Rp 60.000" },
+      { jml: "1.000", ket: "Subscriber", hrg: "Rp 110.000" },
+      { jml: "2.000", ket: "Subscriber", hrg: "Rp 210.000" },
+      { jml: "5.000", ket: "Subscriber", hrg: "Rp 500.000" },
+      { jml: "10.000", ket: "Subscriber", hrg: "Rp 950.000" }
+    ],
+    instagram: [
+      { jml: "100", ket: "Followers", hrg: "Rp 15.000" },
+      { jml: "500", ket: "Followers", hrg: "Rp 45.000" },
+      { jml: "1.000", ket: "Followers", hrg: "Rp 80.000" },
+      { jml: "2.000", ket: "Followers", hrg: "Rp 150.000" },
+      { jml: "5.000", ket: "Followers", hrg: "Rp 350.000" },
+      { jml: "10.000", ket: "Followers", hrg: "Rp 650.000" }
+    ],
+    wasaluran: [
+      { jml: "100", ket: "Member", hrg: "Rp 20.000" },
+      { jml: "500", ket: "Member", hrg: "Rp 50.000" },
+      { jml: "1.000", ket: "Member", hrg: "Rp 90.000" },
+      { jml: "2.000", ket: "Member", hrg: "Rp 170.000" },
+      { jml: "5.000", ket: "Member", hrg: "Rp 400.000" },
+      { jml: "10.000", ket: "Member", hrg: "Rp 750.000" }
+    ]
+  };
+
+  let selectedApp = "tiktok";
+  let selectedPaket = null;
+
+  function openSosmed() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("sosmedPage").style.display = "block";
+    selectedApp = "tiktok";
+    selectedPaket = null;
+    renderPaket();
+    updateSelectedInfo();
+  }
+
+  function pilihApp(el) {
+    document.querySelectorAll(".app-item").forEach(a => a.classList.remove("active"));
+    el.classList.add("active");
+    selectedApp = el.dataset.app;
+    selectedPaket = null;
+    renderPaket();
+    updateSelectedInfo();
+  }
+
+  function renderPaket() {
+    const grid = document.getElementById("paketGrid");
+    grid.innerHTML = "";
+    paketData[selectedApp].forEach((p, idx) => {
+      const div = document.createElement("div");
+      div.className = "paket-item";
+      div.innerHTML = `<div class="jml">${p.jml}</div><div class="ket">${p.ket}</div><div class="hrg">${p.hrg}</div>`;
+      div.onclick = () => {
+        document.querySelectorAll(".paket-item").forEach(x => x.classList.remove("selected"));
+        div.classList.add("selected");
+        selectedPaket = { ...p, app: selectedApp, idx };
+        updateSelectedInfo();
+      };
+      grid.appendChild(div);
+    });
+  }
+
+  function updateSelectedInfo() {
+    const info = document.getElementById("selectedInfo");
+    const waLink = document.getElementById("sosmedWaLink");
+
+    const appName = {
+      tiktok: "TikTok",
+      youtube: "YouTube",
+      instagram: "Instagram",
+      wasaluran: "Saluran WA"
+    }[selectedApp];
+
+    if (!selectedPaket) {
+      info.textContent = "Pilih paket dulu ya 👆";
+      waLink.href = "#";
+      return;
+    }
+
+    info.innerHTML = `Dipilih: <b>${appName} ${selectedPaket.jml} ${selectedPaket.ket} — ${selectedPaket.hrg}</b>`;
+    const pesan = `Assalamu'alaikum, saya mau beli menu itu Suntik ${appName} ${selectedPaket.jml} ${selectedPaket.ket} dan harga ${selectedPaket.hrg}, saya akan transfer`;
+    waLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
+  }
+
+  // inisialisasi paket saat halaman load (jika dibuka langsung)
+  renderPaket();
+</script>
+
+</body>
+</html>
